@@ -1,0 +1,223 @@
+﻿<Window x:Class="OpticaProWPF.Views.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión de Producto - OpticaPro" 
+        Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BrandColor" Color="#4318FF"/>
+        <SolidColorBrush x:Key="BrandColorHover" Color="#3311CC"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#EF4444"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#10B981"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#64748B"/>
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0"/>
+
+        <Style x:Key="UltraCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="35"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="30" ShadowDepth="5" Opacity="0.03" Color="#0F172A" Direction="270"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BrandColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="24,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="HoverShadow" Background="{StaticResource BrandColor}" CornerRadius="10" Opacity="0">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="15" ShadowDepth="4" Opacity="0.4" Color="#4318FF" Direction="270"/>
+                                </Border.Effect>
+                            </Border>
+                            <Border x:Name="BgBorder" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HoverShadow" Property="Opacity" Value="1"/>
+                                <Setter TargetName="BgBorder" Property="Background" Value="{StaticResource BrandColorHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BgBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BgBorder" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="BgBorder" Property="TextElement.Foreground" Value="{StaticResource TextPrimary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernInputStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandColor}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,0,0,1" Padding="40,25">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="50" Height="50" CornerRadius="12" Background="#EEF2FF" Margin="0,0,15,0">
+                    <TextBlock Text="&#xE8D1;" FontFamily="Segoe MDL2 Assets" FontSize="22" Foreground="{StaticResource BrandColor}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="TitleText" Text="Gestión de Producto" FontSize="22" FontWeight="Black" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,2"/>
+                    <TextBlock Text="Completa o edita la ficha técnica del artículo de inventario." FontSize="13" Foreground="{StaticResource TextSecondary}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="40,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource UltraCardStyle}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                            <TextBlock Text="&#xE8EC;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource BrandColor}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Identificación" FontSize="18" FontWeight="Black" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <TextBlock Text="Código (SKU)" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBox x:Name="TxtCode" Style="{StaticResource ModernInputStyle}" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Nombre / Modelo" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBox x:Name="TxtName" Style="{StaticResource ModernInputStyle}" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Marca" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBox x:Name="TxtBrand" Style="{StaticResource ModernInputStyle}" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Distribuidor / Proveedor" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                        <TextBox x:Name="TxtSupplier" Style="{StaticResource ModernInputStyle}" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Categoría" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                        <ComboBox x:Name="CmbCategory" Padding="15,12" Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" FontSize="14">
+                            <ComboBoxItem Content="Armazones"/>
+                            <ComboBoxItem Content="Lunas"/>
+                            <ComboBoxItem Content="Lentes de Contacto"/>
+                            <ComboBoxItem Content="Gafas"/>
+                            <ComboBoxItem Content="Estuches"/>
+                            <ComboBoxItem Content="Pañuelos"/>
+                            <ComboBoxItem Content="Líquidos limpieza armazón"/>
+                            <ComboBoxItem Content="Líquidos lente contacto"/>
+                            <ComboBoxItem Content="Accesorios"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource UltraCardStyle}" VerticalAlignment="Top">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                            <TextBlock Text="&#xE8C7;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource SuccessColor}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Comercial y Stock" FontSize="18" FontWeight="Black" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <Grid Margin="0,0,0,30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Costo Compra ($)" FontWeight="Bold" Foreground="{StaticResource DangerColor}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="NbCost" Style="{StaticResource ModernInputStyle}" Foreground="{StaticResource DangerColor}" FontWeight="Bold" PreviewTextInput="DecimalValidation_PreviewTextInput"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Precio Venta ($)" FontWeight="Bold" Foreground="{StaticResource SuccessColor}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="NbPrice" Style="{StaticResource ModernInputStyle}" Foreground="{StaticResource SuccessColor}" FontWeight="Black" FontSize="16" PreviewTextInput="DecimalValidation_PreviewTextInput"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Height="1" Background="{StaticResource BorderLight}" Margin="0,0,0,30"/>
+
+                        <StackPanel Width="200" HorizontalAlignment="Left" Margin="0,0,0,25">
+                            <TextBlock Text="Stock Disponible" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                            <TextBox x:Name="NbStock" Style="{StaticResource ModernInputStyle}" PreviewTextInput="NumberValidation_PreviewTextInput" TextAlignment="Center" FontWeight="Bold"/>
+                        </StackPanel>
+
+                        <Border Background="#F0F9FF" BorderBrush="#BAE6FD" BorderThickness="1" CornerRadius="10" Padding="15">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" Foreground="#0284C7" FontSize="18" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                                <TextBlock Text="El costo de compra es privado y no se muestra en las facturas ni al cliente." Foreground="#0369A1" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,1,0,0" Padding="40,20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancelar" Click="Cancel_Click" Style="{StaticResource SecondaryButtonStyle}" Width="120" Margin="0,0,15,0"/>
+                <Button Content="Guardar Producto" Click="Save_Click" Style="{StaticResource PrimaryButtonStyle}" Width="180" IsDefault="True"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

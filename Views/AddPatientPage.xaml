@@ -1,0 +1,251 @@
+﻿<Page x:Class="OpticaProWPF.Views.AddPatientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d" 
+      d:DesignHeight="900" d:DesignWidth="1024"
+      Background="#F1F5F9"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="BrandColor" Color="#4318FF"/>
+        <SolidColorBrush x:Key="BrandColorHover" Color="#3311CC"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#10B981"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#EF4444"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#64748B"/>
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0"/>
+
+        <Style x:Key="UltraCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Padding" Value="32"/>
+            <Setter Property="Margin" Value="0,0,0,30"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.03" Color="#0F172A" Direction="270"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BrandColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="24,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="HoverShadow" Background="{StaticResource BrandColor}" CornerRadius="10" Opacity="0">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="15" ShadowDepth="4" Opacity="0.4" Color="#4318FF" Direction="270"/>
+                                </Border.Effect>
+                            </Border>
+                            <Border x:Name="BgBorder" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HoverShadow" Property="Opacity" Value="1"/>
+                                <Setter TargetName="BgBorder" Property="Background" Value="{StaticResource BrandColorHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BgBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BgBorder" Property="Background" Value="#F8FAFC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernInputStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandColor}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,0,0,1" Padding="40,25">
+            <StackPanel Orientation="Horizontal">
+                <Border Width="60" Height="60" CornerRadius="30" Background="#EEF2FF" Margin="0,0,20,0">
+                    <TextBlock Text="&#xE779;" FontFamily="Segoe MDL2 Assets" FontSize="26" Foreground="{StaticResource BrandColor}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="PageTitle" Text="Registrar Nuevo Paciente" FontSize="26" FontWeight="Black" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,2"/>
+                    <TextBlock x:Name="PageSubtitle" Text="Complete la información clínica y personal requerida." FontSize="14" Foreground="{StaticResource TextSecondary}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <Border Padding="40" MaxWidth="1000" HorizontalAlignment="Stretch">
+                <StackPanel>
+
+                    <Border x:Name="AlertPanel" Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="10" Padding="20" Visibility="Collapsed" Margin="0,0,0,25">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="AlertIcon" Text="&#xEA39;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource DangerColor}" FontSize="20" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <TextBlock x:Name="AlertText" Foreground="#991B1B" FontWeight="Bold" VerticalAlignment="Center" FontSize="14"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Datos Personales" FontSize="18" FontWeight="Black" Foreground="{StaticResource BrandColor}" Margin="0,0,0,15"/>
+                    <Border Style="{StaticResource UltraCardStyle}">
+                        <StackPanel>
+                            <StackPanel Margin="0,0,0,20">
+                                <TextBlock Text="Nombre Completo *" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="TxtFullName" Style="{StaticResource ModernInputStyle}"/>
+                                <TextBlock Text="Nombre legal del paciente para facturación e historial." FontSize="11" Foreground="#94A3B8" Margin="0,5,0,0"/>
+                            </StackPanel>
+
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Cédula / DNI *" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="TxtDni" Style="{StaticResource ModernInputStyle}" MaxLength="10" PreviewTextInput="TxtNumeric_PreviewTextInput"/>
+                                    <TextBlock Text="Documento único de identidad (10 dígitos)." FontSize="11" Foreground="#94A3B8" Margin="0,5,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Fecha de Nacimiento" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                    <DatePicker x:Name="DpDateOfBirth" Padding="6" Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" SelectedDateChanged="DpDateOfBirth_SelectedDateChanged"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Width="200" HorizontalAlignment="Left">
+                                <TextBlock Text="Edad (Años)" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="TxtAge" Style="{StaticResource ModernInputStyle}" PreviewTextInput="TxtNumeric_PreviewTextInput" Text="0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Información de Contacto" FontSize="18" FontWeight="Black" Foreground="{StaticResource BrandColor}" Margin="0,0,0,15"/>
+                    <Border Style="{StaticResource UltraCardStyle}">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,20">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Teléfono Móvil *" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="TxtPhone" Style="{StaticResource ModernInputStyle}" MaxLength="10" PreviewTextInput="TxtNumeric_PreviewTextInput"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Correo Electrónico" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="TxtEmail" Style="{StaticResource ModernInputStyle}"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel>
+                                <TextBlock Text="Dirección Domiciliaria" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="TxtAddress" Style="{StaticResource ModernInputStyle}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Información Adicional" FontSize="18" FontWeight="Black" Foreground="{StaticResource BrandColor}" Margin="0,0,0,15"/>
+                    <Border Style="{StaticResource UltraCardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Ocupación / Profesión" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="TxtOccupation" Style="{StaticResource ModernInputStyle}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Ciudad de Residencia" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                <TextBox x:Name="TxtCity" Style="{StaticResource ModernInputStyle}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,1,0,0" Padding="40,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource DangerColor}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Los campos marcados con (*) son obligatorios para guardar." FontSize="13" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="BtnCancel" Content="Cancelar" Style="{StaticResource SecondaryButtonStyle}" Click="BtnCancel_Click" Margin="0,0,15,0" Width="130"/>
+                    <Button x:Name="BtnSave" Content="Guardar Paciente" Style="{StaticResource PrimaryButtonStyle}" Click="BtnSave_Click" Width="200"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+</Page>

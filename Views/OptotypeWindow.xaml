@@ -1,0 +1,152 @@
+﻿<Window x:Class="OpticaProWPF.Views.OptotypeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Optotipo Digital Pro" Height="1080" Width="1920"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="White"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <Style x:Key="AcuityButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#F1F5F9"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="30">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E2E8F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GlassPanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="#CCFFFFFF"/>
+            <Setter Property="CornerRadius" Value="24"/>
+            <Setter Property="BorderBrush" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="30" ShadowDepth="10" Opacity="0.1" Color="#0F172A"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid x:Name="OptotypeArea" Background="White">
+            <Grid x:Name="DuochromeLayer" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="#33FF0000"/>
+                <Border Grid.Column="1" Background="#3300FF00"/>
+            </Grid>
+
+            <Viewbox x:Name="MainViewbox" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <ItemsControl x:Name="OptotypeList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Character}" 
+                                       FontFamily="Arial" 
+                                       FontSize="100" 
+                                       Foreground="Black" 
+                                       FontWeight="Bold"
+                                       Margin="20,0">
+                                <TextBlock.RenderTransform>
+                                    <RotateTransform Angle="{Binding Angle}" CenterX="50" CenterY="50"/>
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Viewbox>
+
+            <Viewbox x:Name="IshiharaViewbox" Visibility="Collapsed">
+                <Canvas x:Name="IshiharaCanvas" Width="600" Height="600"/>
+            </Viewbox>
+        </Grid>
+
+        <Border x:Name="SideControlPanel" Style="{StaticResource GlassPanelStyle}" 
+                Width="320" HorizontalAlignment="Right" VerticalAlignment="Stretch" 
+                Margin="20" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Panel de Control" FontSize="18" FontWeight="Black" Foreground="#1E293B" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Distancia" FontWeight="Bold" Foreground="#64748B" FontSize="11" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CmbDistance" SelectedIndex="0" SelectionChanged="CmbDistance_SelectionChanged" Margin="0,0,0,15">
+                    <ComboBoxItem Content="6 Metros (20 ft)"/>
+                    <ComboBoxItem Content="3 Metros (10 ft)"/>
+                </ComboBox>
+
+                <TextBlock Text="Tipo de Test" FontWeight="Bold" Foreground="#64748B" FontSize="11" Margin="0,0,0,5"/>
+                <ComboBox x:Name="CmbType" SelectedIndex="0" SelectionChanged="CmbType_SelectionChanged" Margin="0,0,0,20">
+                    <ComboBoxItem Content="Letras (Snellen)"/>
+                    <ComboBoxItem Content="E Direccional"/>
+                    <ComboBoxItem Content="Números"/>
+                    <ComboBoxItem Content="Figuras"/>
+                    <ComboBoxItem Content="Daltonismo"/>
+                </ComboBox>
+
+                <TextBlock Text="Agudeza Visual" FontWeight="Bold" Foreground="#64748B" FontSize="11" Margin="0,0,0,10"/>
+                <UniformGrid x:Name="AcuityButtonsGrid" Columns="3" Margin="0,0,0,20">
+                    <Button Content="20/200" Style="{StaticResource AcuityButtonStyle}" Tag="0" Click="DirectAcuity_Click"/>
+                    <Button Content="20/100" Style="{StaticResource AcuityButtonStyle}" Tag="1" Click="DirectAcuity_Click"/>
+                    <Button Content="20/70" Style="{StaticResource AcuityButtonStyle}" Tag="2" Click="DirectAcuity_Click"/>
+                    <Button Content="20/50" Style="{StaticResource AcuityButtonStyle}" Tag="3" Click="DirectAcuity_Click"/>
+                    <Button Content="20/40" Style="{StaticResource AcuityButtonStyle}" Tag="4" Click="DirectAcuity_Click"/>
+                    <Button Content="20/30" Style="{StaticResource AcuityButtonStyle}" Tag="5" Click="DirectAcuity_Click"/>
+                    <Button Content="20/25" Style="{StaticResource AcuityButtonStyle}" Tag="6" Click="DirectAcuity_Click"/>
+                    <Button Content="20/20" Style="{StaticResource AcuityButtonStyle}" Tag="7" Click="DirectAcuity_Click"/>
+                    <Button Content="20/15" Style="{StaticResource AcuityButtonStyle}" Tag="8" Click="DirectAcuity_Click"/>
+                </UniformGrid>
+
+                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,20"/>
+
+                <CheckBox x:Name="TglDuochrome" Content="Filtro Duocromo (D)" Checked="TglDuochrome_Toggled" Unchecked="TglDuochrome_Toggled" Margin="0,0,0,10"/>
+                <CheckBox x:Name="TglSingleChar" Content="Un solo carácter (S)" Checked="TglSingleChar_Toggled" Unchecked="TglSingleChar_Toggled" Margin="0,0,0,20"/>
+
+                <Button Content="Aleatorio (Espacio)" Click="BtnRandom_Click" Background="#4318FF" Foreground="White" Padding="15,10" FontWeight="Bold">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Content="Cerrar (Esc)" Click="BtnClose_Click" Margin="0,15,0,0" Background="#FEE2E2" Foreground="#EF4444" BorderThickness="0" FontWeight="Bold">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="10">
+                                <ContentPresenter HorizontalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <Border Background="#1E293B" CornerRadius="12" Padding="15,8" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40">
+            <TextBlock x:Name="LblFloatingAcuity" Text="20/20" Foreground="White" FontSize="24" FontWeight="Black"/>
+        </Border>
+    </Grid>
+</Window>

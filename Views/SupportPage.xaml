@@ -1,0 +1,210 @@
+﻿<Page x:Class="OpticaProWPF.Views.SupportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:local="clr-namespace:OpticaProWPF.Views"
+      mc:Ignorable="d" 
+      d:DesignHeight="768" d:DesignWidth="1024"
+      Background="#F1F5F9"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="BrandColor" Color="#4318FF"/>
+        <SolidColorBrush x:Key="BrandColorHover" Color="#3311CC"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#10B981"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#64748B"/>
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0"/>
+
+        <Style x:Key="UltraCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="24"/>
+            <Setter Property="Padding" Value="32"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="40" ShadowDepth="10" Opacity="0.04" Color="#0F172A" Direction="270"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernInputStyle" TargetType="TextBox">
+            <Setter Property="Padding" Value="20,15"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource BrandColor}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,0,1,0" Padding="40,50">
+            <StackPanel>
+
+                <TextBlock Text="Soporte y Licencia" FontSize="28" FontWeight="Black" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,5"/>
+                <TextBlock Text="Gestiona tu suscripción o contacta al administrador." FontSize="14" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,40"/>
+
+                <Border Background="#F8FAFC" CornerRadius="16" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" Padding="20" Margin="0,0,0,30">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <Border Width="46" Height="46" CornerRadius="23" Background="#EEF2FF" Margin="0,0,15,0">
+                                <TextBlock Text="AD" FontWeight="Black" Foreground="{StaticResource BrandColor}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Administrador OpticaPro" FontWeight="Black" FontSize="16" Foreground="{StaticResource TextPrimary}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <Ellipse Width="8" Height="8" Fill="{StaticResource SuccessColor}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Soporte en Línea" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource SuccessColor}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <Border Height="1" Background="{StaticResource BorderLight}" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="HORARIO DE ATENCIÓN:" FontWeight="Black" FontSize="11" Foreground="{StaticResource TextSecondary}" Margin="0,0,0,4"/>
+                        <TextBlock Text="Lunes a Viernes: 9:00 AM - 18:00 PM" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimary}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#1E293B" CornerRadius="16" Padding="25">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.3" Color="#1E293B" Direction="270"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock x:Name="IconLicenseStatus" Text="&#xE776;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="{StaticResource SuccessColor}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <TextBlock x:Name="TxtLicenseType" Text="Consultando Servidor..." FontSize="16" FontWeight="Black" Foreground="White" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtLicenseExpiry" Text="Cargando vigencia..." Foreground="#94A3B8" FontSize="13" Margin="0,0,0,25"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Button Click="RefreshLicense_Click" Background="#334155" Foreground="White" BorderThickness="0" Padding="15,10" Margin="0,0,10,0" Cursor="Hand" FontWeight="Bold">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                Actualizar Estado
+                            </Button>
+
+                            <Button Click="EnterNewLicense_Click" Background="{StaticResource BrandColor}" Foreground="White" BorderThickness="0" Padding="15,10" Cursor="Hand" FontWeight="Bold">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                Nueva Licencia
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" Padding="30,20" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,0,0,1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE8F2;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="{StaticResource BrandColor}" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Chat de Soporte Directo" FontSize="18" FontWeight="Black" Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ListBox x:Name="ChatList" Grid.Row="1" Background="Transparent" BorderThickness="0" Padding="30" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Margin" Value="0,0,0,15"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid HorizontalAlignment="{Binding HorizontalAlign}">
+                            <Border Background="{Binding BubbleColor}" CornerRadius="16" Padding="20,15" MaxWidth="500">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1" Color="Black" Direction="270"/>
+                                </Border.Effect>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="{Binding TextColor}" FontSize="15" LineHeight="22"/>
+                                    <TextBlock Text="{Binding Time}" FontSize="11" FontWeight="Bold" Foreground="{Binding TimeColor}" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Border Grid.Row="2" Background="White" Padding="30,20" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="TxtMessage" Style="{StaticResource ModernInputStyle}" KeyDown="TxtMessage_KeyDown"/>
+                    <TextBlock Text="Escribe tu mensaje aquí..." Foreground="#94A3B8" FontSize="15" IsHitTestVisible="False" VerticalAlignment="Center" Margin="20,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text.Length, ElementName=TxtMessage}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <Button Grid.Column="1" Click="SendMessage_Click" Background="{StaticResource BrandColor}" Foreground="White" BorderThickness="0" Margin="15,0,0,0" Padding="20,0" Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="12" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <TextBlock Text="&#xE725;" FontFamily="Segoe MDL2 Assets" FontSize="18"/>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

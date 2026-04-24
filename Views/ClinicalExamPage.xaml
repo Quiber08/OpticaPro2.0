@@ -1,0 +1,743 @@
+﻿<Window x:Class="OpticaProWPF.Views.ClinicalExamPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión Clínica Profesional" Height="900" Width="1400"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryBlue" Color="#4318FF"/>
+        <SolidColorBrush x:Key="PrimaryBlueHover" Color="#3311CC"/>
+        <SolidColorBrush x:Key="SecondaryTeal" Color="#10B981"/>
+        <SolidColorBrush x:Key="AlertRed" Color="#EF4444"/>
+        <SolidColorBrush x:Key="TextDark" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextLight" Color="#64748B"/>
+        <SolidColorBrush x:Key="BorderColor" Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="SurfaceWhite" Color="#FFFFFF"/>
+
+        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#64748B"/>
+        <SolidColorBrush x:Key="SuccessColor" Color="#10B981"/>
+        <SolidColorBrush x:Key="DangerColor" Color="#EF4444"/>
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="BrandColor" Color="#4318FF"/>
+
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBlue}"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+        <Style x:Key="SubHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextLight}"/>
+            <Setter Property="Margin" Value="0,15,0,8"/>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource SurfaceWhite}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="30"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="4" Opacity="0.03" Color="#0F172A" Direction="270"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource PrimaryBlue}"/>
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource SurfaceWhite}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource TextDark}"/>
+            <Setter Property="Margin" Value="0,0,15,0"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="TabBorder" Background="Transparent" CornerRadius="8" Padding="25,12" Margin="0,0,10,0" Cursor="Hand">
+                            <ContentPresenter x:Name="TabContent" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="White"/>
+                                <Setter TargetName="TabContent" Property="TextElement.Foreground" Value="{StaticResource PrimaryBlue}"/>
+                                <Setter TargetName="TabContent" Property="TextElement.FontWeight" Value="Black"/>
+                                <Setter TargetName="TabBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.05" Color="Black" Direction="270"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="False">
+                                <Setter TargetName="TabContent" Property="TextElement.Foreground" Value="{StaticResource TextLight}"/>
+                                <Setter TargetName="TabContent" Property="TextElement.FontWeight" Value="Bold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RefractionInputStyle" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBlue}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextLight}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="15,10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SurfaceWhite}" Padding="40,25" BorderBrush="{StaticResource BorderColor}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Ficha Clínica Integral" FontSize="26" FontWeight="Black" Foreground="{StaticResource TextDark}" Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="#EEF2FF" CornerRadius="6" Padding="12,6" Margin="0,0,15,0">
+                            <TextBlock x:Name="PatientNameTitle" Text="PACIENTE: CARGANDO..." FontWeight="Black" Foreground="{StaticResource PrimaryBlue}" FontSize="13"/>
+                        </Border>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="FECHA:" Foreground="{StaticResource TextLight}" FontSize="13" FontWeight="Bold" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <DatePicker x:Name="DpExamDate" BorderThickness="0" Background="Transparent" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="8" Padding="15,8" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE8D4;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource AlertRed}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="MODO CLÍNICO" Foreground="#991B1B" FontWeight="Black" FontSize="12" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="40,20,40,0">
+
+            <TabItem Header="1. Anamnesis y Antecedentes">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,20,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="6*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="4*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <Border Style="{StaticResource CardStyle}" BorderBrush="{StaticResource PrimaryBlue}" BorderThickness="0,4,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Motivo de Consulta (Chief Complaint)" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <TextBox x:Name="TxtMotivo" MinHeight="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
+
+                                    <TextBlock Text="Enfermedad Actual / Historia del Problema" Style="{StaticResource SubHeaderStyle}"/>
+                                    <TextBox x:Name="TxtHistoriaActual" MinHeight="100" TextWrapping="Wrap" AcceptsReturn="True"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Lensometría (Corrección Actual)" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <Grid Margin="0,0,0,20">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="50"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="ESFERA" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextLight}" FontSize="11" Margin="0,0,0,10"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="CILINDRO" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextLight}" FontSize="11" Margin="0,0,0,10"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="3" Text="EJE" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextLight}" FontSize="11" Margin="0,0,0,10"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="4" Text="ADD" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextLight}" FontSize="11" Margin="0,0,0,10"/>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="OD" FontWeight="Black" Foreground="{StaticResource PrimaryBlue}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="18"/>
+                                        <TextBox x:Name="TxtLensoSphOD" Grid.Row="1" Grid.Column="1" Style="{StaticResource RefractionInputStyle}"/>
+                                        <TextBox x:Name="TxtLensoCylOD" Grid.Row="1" Grid.Column="2" Style="{StaticResource RefractionInputStyle}"/>
+                                        <TextBox x:Name="TxtLensoAxisOD" Grid.Row="1" Grid.Column="3" Style="{StaticResource RefractionInputStyle}"/>
+                                        <TextBox x:Name="TxtLensoAddOD" Grid.Row="1" Grid.Column="4" Style="{StaticResource RefractionInputStyle}"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="OI" FontWeight="Black" Foreground="{StaticResource SecondaryTeal}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="18"/>
+                                        <TextBox x:Name="TxtLensoSphOI" Grid.Row="2" Grid.Column="1" Style="{StaticResource RefractionInputStyle}"/>
+                                        <TextBox x:Name="TxtLensoCylOI" Grid.Row="2" Grid.Column="2" Style="{StaticResource RefractionInputStyle}"/>
+                                        <TextBox x:Name="TxtLensoAxisOI" Grid.Row="2" Grid.Column="3" Style="{StaticResource RefractionInputStyle}"/>
+                                        <TextBox x:Name="TxtLensoAddOI" Grid.Row="2" Grid.Column="4" Style="{StaticResource RefractionInputStyle}"/>
+                                    </Grid>
+
+                                    <TextBlock Text="Tipo de lente en uso:" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="TxtTipoLenteUso" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Antecedentes Personales (Sistémicos)" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <StackPanel Margin="0,0,0,20">
+                                        <CheckBox x:Name="ChkDiabetes" Content="Diabetes Mellitus"/>
+                                        <CheckBox x:Name="ChkHipertension" Content="Hipertensión Arterial"/>
+                                        <CheckBox x:Name="ChkColesterol" Content="Dislipidemia (Colesterol)"/>
+                                        <CheckBox x:Name="ChkTiroides" Content="Tiroides"/>
+                                        <CheckBox x:Name="ChkAlergias" Content="Alergias / Asma"/>
+                                    </StackPanel>
+                                    <TextBlock Text="Medicación Actual" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                    <TextBox x:Name="TxtMedication" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Antecedentes Oculares / Familiares" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <StackPanel>
+                                        <CheckBox x:Name="ChkGlaucomaFam" Content="Glaucoma (Familiar/Personal)"/>
+                                        <CheckBox x:Name="ChkCatarataFam" Content="Catarata"/>
+                                        <CheckBox x:Name="ChkCirugiaRef" Content="Cirugía Refractiva Previa"/>
+                                        <CheckBox x:Name="ChkTrauma" Content="Traumatismo Ocular"/>
+                                        <CheckBox x:Name="ChkEstrabismoFam" Content="Estrabismo / Ambliopía"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="2. Refracción Clínica">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,20,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardStyle}" BorderBrush="{StaticResource PrimaryBlue}" BorderThickness="0,4,0,0">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,25">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Refracción Subjetiva Final" Style="{StaticResource SectionHeaderStyle}" Margin="0"/>
+
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <TextBlock Text="D.P. (mm):" VerticalAlignment="Center" FontWeight="Black" Margin="0,0,10,0"/>
+                                        <TextBox x:Name="NbDP" Width="80" TextAlignment="Center" FontWeight="Bold"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Border Grid.Row="0" Grid.Column="1" Background="#F1F5F9" CornerRadius="4" Padding="5" Margin="5,0,5,10">
+                                        <TextBlock Text="AV S.C." HorizontalAlignment="Center" FontSize="11" FontWeight="Black" Foreground="{StaticResource TextLight}"/>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="2" Background="#EEF2FF" CornerRadius="4" Padding="5" Margin="5,0,5,10">
+                                        <TextBlock Text="ESFERA" HorizontalAlignment="Center" FontSize="11" FontWeight="Black" Foreground="{StaticResource PrimaryBlue}"/>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="3" Background="#EEF2FF" CornerRadius="4" Padding="5" Margin="5,0,5,10">
+                                        <TextBlock Text="CILINDRO" HorizontalAlignment="Center" FontSize="11" FontWeight="Black" Foreground="{StaticResource PrimaryBlue}"/>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="4" Background="#EEF2FF" CornerRadius="4" Padding="5" Margin="5,0,5,10">
+                                        <TextBlock Text="EJE" HorizontalAlignment="Center" FontSize="11" FontWeight="Black" Foreground="{StaticResource PrimaryBlue}"/>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="5" Background="#EEF2FF" CornerRadius="4" Padding="5" Margin="5,0,5,10">
+                                        <TextBlock Text="ADICIÓN" HorizontalAlignment="Center" FontSize="11" FontWeight="Black" Foreground="{StaticResource PrimaryBlue}"/>
+                                    </Border>
+                                    <Border Grid.Row="0" Grid.Column="6" Background="#ECFDF5" CornerRadius="4" Padding="5" Margin="5,0,5,10">
+                                        <TextBlock Text="AV FINAL" HorizontalAlignment="Center" FontSize="11" FontWeight="Black" Foreground="{StaticResource SuccessColor}"/>
+                                    </Border>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="OD" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Black" FontSize="22" Foreground="{StaticResource PrimaryBlue}"/>
+                                    <TextBox x:Name="TxtAvscOD" Grid.Row="1" Grid.Column="1" Style="{StaticResource RefractionInputStyle}" Text="20/"/>
+                                    <TextBox x:Name="TxtSphereOD" Grid.Row="1" Grid.Column="2" Style="{StaticResource RefractionInputStyle}" TextChanged="OnRefractionChanged"/>
+                                    <TextBox x:Name="TxtCylOD" Grid.Row="1" Grid.Column="3" Style="{StaticResource RefractionInputStyle}" TextChanged="OnRefractionChanged"/>
+                                    <TextBox x:Name="TxtAxisOD" Grid.Row="1" Grid.Column="4" Style="{StaticResource RefractionInputStyle}"/>
+                                    <TextBox x:Name="TxtAddOD" Grid.Row="1" Grid.Column="5" Style="{StaticResource RefractionInputStyle}" Foreground="{StaticResource BrandColor}" TextChanged="OnRefractionChanged"/>
+                                    <TextBox x:Name="TxtAvOD" Grid.Row="1" Grid.Column="6" Style="{StaticResource RefractionInputStyle}" Text="20/" BorderBrush="{StaticResource SuccessColor}" BorderThickness="2"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="OI" VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Black" FontSize="22" Foreground="{StaticResource SecondaryTeal}"/>
+                                    <TextBox x:Name="TxtAvscOI" Grid.Row="2" Grid.Column="1" Style="{StaticResource RefractionInputStyle}" Text="20/"/>
+                                    <TextBox x:Name="TxtSphereOI" Grid.Row="2" Grid.Column="2" Style="{StaticResource RefractionInputStyle}" TextChanged="OnRefractionChanged"/>
+                                    <TextBox x:Name="TxtCylOI" Grid.Row="2" Grid.Column="3" Style="{StaticResource RefractionInputStyle}" TextChanged="OnRefractionChanged"/>
+                                    <TextBox x:Name="TxtAxisOI" Grid.Row="2" Grid.Column="4" Style="{StaticResource RefractionInputStyle}"/>
+                                    <TextBox x:Name="TxtAddOI" Grid.Row="2" Grid.Column="5" Style="{StaticResource RefractionInputStyle}" Foreground="{StaticResource BrandColor}" TextChanged="OnRefractionChanged"/>
+                                    <TextBox x:Name="TxtAvOI" Grid.Row="2" Grid.Column="6" Style="{StaticResource RefractionInputStyle}" Text="20/" BorderBrush="{StaticResource SuccessColor}" BorderThickness="2"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Queratometría" Style="{StaticResource SectionHeaderStyle}" Margin="0,0,0,5"/>
+                                    <TextBlock Text="Medición de curvaturas" FontSize="12" Foreground="{StaticResource TextSecondary}"/>
+                                </StackPanel>
+
+                                <Grid Grid.Column="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBox x:Name="TxtK1OD" Grid.Row="0" Grid.Column="0" Style="{StaticResource RefractionInputStyle}" Text="OD K1 (Hz)"/>
+                                    <TextBox x:Name="TxtK2OD" Grid.Row="0" Grid.Column="1" Style="{StaticResource RefractionInputStyle}" Text="OD K2 (Vt)"/>
+                                    <TextBox x:Name="TxtKAxisOD" Grid.Row="0" Grid.Column="2" Style="{StaticResource RefractionInputStyle}" Text="Eje OD"/>
+
+                                    <TextBox x:Name="TxtK1OI" Grid.Row="1" Grid.Column="0" Style="{StaticResource RefractionInputStyle}" Text="OI K1 (Hz)"/>
+                                    <TextBox x:Name="TxtK2OI" Grid.Row="1" Grid.Column="1" Style="{StaticResource RefractionInputStyle}" Text="OI K2 (Vt)"/>
+                                    <TextBox x:Name="TxtKAxisOI" Grid.Row="1" Grid.Column="2" Style="{StaticResource RefractionInputStyle}" Text="Eje OI"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="3. Salud Ocular">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,20,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5.5*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="4.5*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Biomicroscopía (Segmento Anterior)" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                    <Grid Margin="0,0,0,20">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="20"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Border Grid.Row="0" Grid.Column="1" Background="#EEF2FF" CornerRadius="6" Padding="10,5" Margin="0,0,0,15">
+                                            <TextBlock Text="OJO DERECHO" HorizontalAlignment="Center" FontWeight="Black" Foreground="{StaticResource PrimaryBlue}"/>
+                                        </Border>
+                                        <Border Grid.Row="0" Grid.Column="3" Background="#ECFDF5" CornerRadius="6" Padding="10,5" Margin="0,0,0,15">
+                                            <TextBlock Text="OJO IZQUIERDO" HorizontalAlignment="Center" FontWeight="Black" Foreground="{StaticResource SecondaryTeal}"/>
+                                        </Border>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Párpados / Anexos:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbParpadosOD_Normal" GroupName="ParpadosOD" Content="Normal" IsChecked="True"/>
+                                            <RadioButton x:Name="RbParpadosOD_Alterado" GroupName="ParpadosOD" Content="Alterado"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbParpadosOI_Normal" GroupName="ParpadosOI" Content="Normal" IsChecked="True"/>
+                                            <RadioButton x:Name="RbParpadosOI_Alterado" GroupName="ParpadosOI" Content="Alterado"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Pterigión:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbPterigionOD_Ninguna" GroupName="PterigionOD" Content="Ninguno" IsChecked="True"/>
+                                            <RadioButton x:Name="RbPterigionOD_Presente" GroupName="PterigionOD" Content="Presente"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbPterigionOI_Ninguna" GroupName="PterigionOI" Content="Ninguno" IsChecked="True"/>
+                                            <RadioButton x:Name="RbPterigionOI_Presente" GroupName="PterigionOI" Content="Presente"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Córnea:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbCorneaOD_Transparente" GroupName="CorneaOD" Content="Transp." IsChecked="True"/>
+                                            <RadioButton x:Name="RbCorneaOD_Opacidad" GroupName="CorneaOD" Content="Opaca"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="3" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbCorneaOI_Transparente" GroupName="CorneaOI" Content="Transp." IsChecked="True"/>
+                                            <RadioButton x:Name="RbCorneaOI_Opacidad" GroupName="CorneaOI" Content="Opaca"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Cristalino:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbCatarataOD_Ninguna" GroupName="CatarataOD" Content="Normal" IsChecked="True"/>
+                                            <RadioButton x:Name="RbCatarataOD_Presente" GroupName="CatarataOD" Content="Catarata"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="4" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbCatarataOI_Ninguna" GroupName="CatarataOI" Content="Normal" IsChecked="True"/>
+                                            <RadioButton x:Name="RbCatarataOI_Presente" GroupName="CatarataOI" Content="Catarata"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="5" Grid.Column="0" Text="PIO / Glaucoma:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <StackPanel Grid.Row="5" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <RadioButton x:Name="RbGlaucomaOD_Normal" GroupName="GlaucomaOD" Content="Normal" IsChecked="True"/>
+                                            <RadioButton x:Name="RbGlaucomaOD_Sospecha" GroupName="GlaucomaOD" Content="Sospecha"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="5" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <RadioButton x:Name="RbGlaucomaOI_Normal" GroupName="GlaucomaOI" Content="Normal" IsChecked="True"/>
+                                            <RadioButton x:Name="RbGlaucomaOI_Sospecha" GroupName="GlaucomaOI" Content="Sospecha"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Motilidad Ocular y Binocularidad" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <Grid Margin="0,0,0,15">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Versiones / Ducciones:" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,15">
+                                            <RadioButton x:Name="RbMotilidad_Normal" GroupName="MotilidadVersiones" Content="Normales" IsChecked="True"/>
+                                            <RadioButton x:Name="RbMotilidad_Alterado" GroupName="MotilidadVersiones" Content="Alteradas"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Cover Test (Lejos):" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBox x:Name="TxtCTLejos" Grid.Row="1" Grid.Column="1" Margin="0,0,0,15"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Cover Test (Cerca):" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBox x:Name="TxtCTCerca" Grid.Row="2" Grid.Column="1" Margin="0,0,0,15"/>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="PPC (Punto Próximo):" VerticalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBox x:Name="TxtPPC" Grid.Row="3" Grid.Column="1" Margin="0,0,0,15"/>
+
+                                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Observaciones M.O:" VerticalAlignment="Top" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" Margin="0,10,0,0"/>
+                                        <TextBox x:Name="TxtMotilidadObs" Grid.Row="4" Grid.Column="1" MinHeight="60" AcceptsReturn="True" TextWrapping="Wrap"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Fondo de Ojo (Seg. Posterior)" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <TextBlock Text="Excavación / Nervio Óptico" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtFondoExcavacion" Margin="0,0,0,15"/>
+
+                                    <TextBlock Text="Mácula" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtFondoMacula" Margin="0,0,0,15"/>
+
+                                    <TextBlock Text="Vasos y Retina" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtFondoRetina" MinHeight="60" AcceptsReturn="True" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Examen Objetivo" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="15"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="Retinoscopía" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtRetinoscopy"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Oftalmoscopía" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtOphthalmoscopy"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Pruebas Especiales" Style="{StaticResource SectionHeaderStyle}"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="15"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,15">
+                                            <TextBlock Text="Ishihara (Color)" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtIshihara"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,15">
+                                            <TextBlock Text="Mosca (Estereopsis)" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtTitmusFly"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,15">
+                                            <TextBlock Text="Rejilla Amsler" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtAmsler"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,15">
+                                            <TextBlock Text="Worth" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtWorthTest"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,15">
+                                            <TextBlock Text="ARP" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtArp"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,15">
+                                            <TextBlock Text="ARN" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtArn"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="3" Grid.Column="0">
+                                            <TextBlock Text="Hirschberg" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,5"/>
+                                            <TextBox x:Name="TxtHirschberg"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="4. Diagnóstico y Plan">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,20,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardStyle}" BorderBrush="#FFA000" BorderThickness="0,4,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Resumen Automatizado de Diagnóstico" Style="{StaticResource SectionHeaderStyle}" Foreground="#D97706"/>
+
+                                <TextBlock Text="Estado Refractivo" Style="{StaticResource SubHeaderStyle}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                                    <CheckBox x:Name="ChkEmetropia" Content="Emetropía" IsHitTestVisible="False"/>
+                                    <Border Width="20"/>
+                                    <CheckBox x:Name="ChkMiopia" Content="Miopía" IsHitTestVisible="False"/>
+                                    <Border Width="20"/>
+                                    <CheckBox x:Name="ChkHipermetropia" Content="Hipermetropía" IsHitTestVisible="False"/>
+                                    <Border Width="20"/>
+                                    <CheckBox x:Name="ChkAstigmatismo" Content="Astigmatismo" IsHitTestVisible="False"/>
+                                    <Border Width="20"/>
+                                    <CheckBox x:Name="ChkPresbicia" Content="Presbicia" IsHitTestVisible="False"/>
+                                </StackPanel>
+
+                                <TextBlock Text="Patología y Condición Visual (Manual)" Style="{StaticResource SubHeaderStyle}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <CheckBox x:Name="ChkAmbliopia" Content="Ambliopía"/>
+                                        <CheckBox x:Name="ChkEstrabismo" Content="Estrabismo"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <CheckBox x:Name="ChkConjuntivitis" Content="Conjuntivitis"/>
+                                        <CheckBox x:Name="ChkBlefaritis" Content="Blefaritis"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <CheckBox x:Name="ChkOjoSeco" Content="Ojo Seco Severo"/>
+                                        <CheckBox x:Name="ChkQueratocono" Content="Queratocono"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Plan de Manejo / Receta" Style="{StaticResource SectionHeaderStyle}"/>
+
+                                <Grid Margin="0,0,0,20">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="20"/>
+                                        <ColumnDefinition Width="1*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Indicaciones y Tratamiento Clínico" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="12" Margin="0,0,0,8"/>
+                                        <TextBox x:Name="TxtObs" AcceptsReturn="True" MinHeight="150" TextWrapping="Wrap"/>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderLight}" BorderThickness="1" CornerRadius="10" Padding="20">
+                                            <StackPanel>
+                                                <TextBlock Text="Sugerencia Óptica" FontWeight="Black" FontSize="15" Foreground="{StaticResource TextPrimary}" Margin="0,0,0,15"/>
+
+                                                <TextBlock Text="Diseño" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,5"/>
+                                                <ComboBox x:Name="CmbDiseno" Margin="0,0,0,15">
+                                                    <ComboBoxItem Content="Monofocal"/>
+                                                    <ComboBoxItem Content="Bifocal"/>
+                                                    <ComboBoxItem Content="Progresivo"/>
+                                                    <ComboBoxItem Content="Ocupacional"/>
+                                                </ComboBox>
+
+                                                <TextBlock Text="Material" FontWeight="Bold" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,5"/>
+                                                <ComboBox x:Name="CmbMaterial">
+                                                    <ComboBoxItem Content="CR-39"/>
+                                                    <ComboBoxItem Content="Policarbonato"/>
+                                                    <ComboBoxItem Content="Alto Índice 1.67"/>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,1,0,0" Padding="40,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{StaticResource PrimaryBlue}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Asegúrese de revisar la ficha antes de guardarla. Se anexará permanentemente al historial del paciente." Foreground="{StaticResource TextSecondary}" FontStyle="Italic" FontSize="13" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="BtnDeleteExam" Content="ELIMINAR REGISTRO" Click="DeleteExam_Click" Visibility="Collapsed" Style="{StaticResource SecondaryButtonStyle}" Foreground="{StaticResource DangerColor}" BorderBrush="{StaticResource DangerColor}" Margin="0,0,15,0"/>
+                    <Button Content="Cerrar sin guardar" Click="Cancel_Click" Style="{StaticResource SecondaryButtonStyle}" Width="150" Margin="0,0,15,0"/>
+                    <Button Content="GUARDAR FICHA CLÍNICA" Click="SaveExam_Click" Style="{StaticResource PrimaryButtonStyle}" Width="250"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

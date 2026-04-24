@@ -1,0 +1,156 @@
+﻿<Window x:Class="OpticaProWPF.Views.HistoryPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vista Previa - Historia Clínica" 
+        Height="850" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F1F5F9">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="BrandColor" Color="#4318FF"/>
+        <SolidColorBrush x:Key="BrandColorHover" Color="#3311CC"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#64748B"/>
+        <SolidColorBrush x:Key="BorderLight" Color="#E2E8F0"/>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource BrandColor}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border x:Name="HoverShadow" Background="{StaticResource BrandColor}" CornerRadius="8" Opacity="0">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="15" ShadowDepth="4" Opacity="0.4" Color="#4318FF" Direction="270"/>
+                                </Border.Effect>
+                            </Border>
+                            <Border x:Name="BgBorder" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HoverShadow" Property="Opacity" Value="1"/>
+                                <Setter TargetName="BgBorder" Property="Background" Value="{StaticResource BrandColorHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="HoverShadow" Property="Opacity" Value="0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderLight}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BgBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BgBorder" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="BgBorder" Property="TextElement.Foreground" Value="{StaticResource TextPrimary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderLight}" BorderThickness="0,0,0,1" Padding="20,15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Click="Print_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,15,0" Width="220">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE749;" FontFamily="Segoe MDL2 Assets" FontSize="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Imprimir / Guardar PDF" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Click="Close_Click" Content="Cerrar Vista Previa" Style="{StaticResource SecondaryButtonStyle}" Width="150"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Background="#E2E8F0">
+            <Border x:Name="PrintArea" Width="793" MinHeight="1122" Background="White" Padding="50" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,40,0,40">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="30" ShadowDepth="10" Opacity="0.15" Color="Black" Direction="270"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <Grid Margin="0,0,0,25">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock x:Name="RunClinicName" Text="OPTICA PRO" FontSize="26" FontWeight="Black" Foreground="#0F172A"/>
+                            <TextBlock x:Name="RunClinicAddress" Text="Dirección de la clínica" FontSize="13" Foreground="#64748B" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="RunClinicPhone" Text="Telf: 099999999" FontSize="13" Foreground="#64748B"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                            <TextBlock Text="HISTORIA CLÍNICA" FontSize="20" FontWeight="Black" Foreground="#0F172A" HorizontalAlignment="Right"/>
+                            <TextBlock x:Name="RunDate" Text="Fecha: 12/12/2025" FontSize="13" Foreground="#64748B" HorizontalAlignment="Right"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Height="2" Background="#0F172A" Margin="0,0,0,25"/>
+
+                    <TextBlock Text="DATOS DEL PACIENTE" FontWeight="Black" Foreground="#0F172A" FontSize="15" Margin="0,0,0,10"/>
+                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,30">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="Paciente:" FontWeight="Bold" Foreground="#475569" Margin="0,0,0,8"/>
+                            <TextBlock x:Name="RunPatientName" Grid.Column="1" Text="JUAN PEREZ" FontWeight="Black" Foreground="#0F172A" Margin="0,0,0,8"/>
+
+                            <TextBlock Grid.Row="1" Text="Edad / DNI:" FontWeight="Bold" Foreground="#475569" Margin="0,0,0,8"/>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,8">
+                                <TextBlock x:Name="RunPatientAge" Text="30 años" FontWeight="SemiBold" Foreground="#0F172A"/>
+                                <TextBlock Text="|" Margin="10,0" Foreground="#CBD5E1"/>
+                                <TextBlock x:Name="RunPatientDni" Text="1720000000" FontWeight="SemiBold" Foreground="#0F172A"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="2" Text="Teléfono:" FontWeight="Bold" Foreground="#475569"/>
+                            <TextBlock x:Name="RunPatientPhone" Grid.Row="2" Grid.Column="1" Text="099123456" FontWeight="SemiBold" Foreground="#0F172A"/>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Text="REGISTRO DE CONSULTAS Y EXÁMENES" FontWeight="Black" Foreground="#0F172A" FontSize="15" Margin="0,0,0,10"/>
+                    <StackPanel x:Name="PanelExams" Margin="0,0,0,30"/>
+
+                    <TextBlock Text="HISTORIAL DE PEDIDOS Y GAFAS" FontWeight="Black" Foreground="#0F172A" FontSize="15" Margin="0,0,0,10"/>
+                    <StackPanel x:Name="PanelOrders"/>
+
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Window>

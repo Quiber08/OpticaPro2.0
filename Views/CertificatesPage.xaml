@@ -1,0 +1,277 @@
+﻿<Page x:Class="OpticaProWPF.Views.CertificatesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="768" d:DesignWidth="1024"
+      Title="CertificatesPage" Background="Transparent">
+
+    <Page.Resources>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.05" Color="Black"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,1,0" CornerRadius="15,0,0,15">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="20">
+                    <TextBlock Text="Lista de Pacientes" FontSize="18" FontWeight="Bold" Foreground="#2B3674" Margin="0,0,0,15"/>
+                    <TextBox x:Name="SearchBox" Padding="10,8" TextChanged="SearchBox_TextChanged">
+                        <TextBox.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+                    <TextBlock Text="Buscar paciente..." Foreground="Gray" FontSize="11" Margin="5,-25,0,0" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text.Length, ElementName=SearchBox}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+
+                <ListBox x:Name="PatientsList" Grid.Row="1" Margin="10,15,10,10" BorderThickness="0" Background="Transparent" SelectionChanged="PatientsList_SelectionChanged">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,8"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#F8F9FA" CornerRadius="8" Padding="15,10" Cursor="Hand">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Width="40" Height="40" CornerRadius="20" Background="#4318FF" Margin="0,0,15,0">
+                                        <TextBlock Text="{Binding Initials}" Foreground="White" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding FullName}" FontWeight="SemiBold" Foreground="#2B3674" FontSize="14"/>
+                                        <TextBlock Text="{Binding Dni}" FontSize="11" Foreground="#8F9BBA"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" Padding="40" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="950" HorizontalAlignment="Left">
+
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="Generar Certificado Visual" FontSize="24" FontWeight="Black" Foreground="#2B3674"/>
+                    <TextBlock Text="Selecciona un paciente, edita los datos necesarios y decide qué imprimir." Foreground="#8F9BBA" FontSize="14"/>
+                </StackPanel>
+
+                <Border x:Name="InfoAutoFill" Background="#E8F5E9" BorderBrush="#4CAF50" BorderThickness="1" CornerRadius="6" Padding="15" Margin="0,0,0,15" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" Foreground="#4CAF50" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Historial Cargado: Se extrajeron los datos de la base de datos." Foreground="#2E7D32" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="1. Selección de Historial" FontWeight="Bold" Foreground="#4318FF" FontSize="16" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Historial Clínico Guardado:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbExams" DisplayMemberPath="Date" SelectionChanged="CmbExams_SelectionChanged" Padding="5" Margin="0,0,0,15"/>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="15"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Nombre del Paciente:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox x:Name="TxtPatientName" IsReadOnly="True" Padding="8" Background="#F5F5F5"/>
+                            </StackPanel>
+
+                            <Grid Grid.Column="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="15"/>
+                                    <ColumnDefinition Width="2*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Edad:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                    <TextBox x:Name="TxtAge" Padding="8"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Fecha Emisión:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                    <DatePicker x:Name="PickDate" Padding="4"/>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+
+                        <TextBlock Text="Antecedentes Generales:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtHistory" Padding="8"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="2. Valores Refractivos" FontWeight="Bold" Foreground="#4318FF" FontSize="16" Margin="0,0,0,15"/>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="OD  " Grid.Column="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="16" Foreground="#4318FF" Margin="0,0,15,0"/>
+
+                            <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                <TextBlock Text="Esfera" FontSize="11" Foreground="Gray"/>
+                                <TextBox x:Name="TxtSphereOd" Padding="6"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                                <TextBlock Text="Cilindro" FontSize="11" Foreground="Gray"/>
+                                <TextBox x:Name="TxtCylOd" Padding="6"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="3" Margin="0,0,10,0">
+                                <TextBlock Text="Eje" FontSize="11" Foreground="Gray"/>
+                                <TextBox x:Name="TxtAxisOd" Padding="6"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="4" Margin="0,0,10,0">
+                                <TextBlock Text="Add" FontSize="11" Foreground="Gray"/>
+                                <TextBox x:Name="TxtAddOd" Padding="6"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="5">
+                                <TextBlock Text="A.V." FontSize="11" Foreground="Gray"/>
+                                <TextBox x:Name="TxtAvOd" Padding="6"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="OI   " Grid.Column="0" VerticalAlignment="Center" FontWeight="Bold" FontSize="16" Foreground="#01B574" Margin="0,0,15,0"/>
+
+                            <TextBox x:Name="TxtSphereOi" Grid.Column="1" Padding="6" Margin="0,0,10,0"/>
+                            <TextBox x:Name="TxtCylOi" Grid.Column="2" Padding="6" Margin="0,0,10,0"/>
+                            <TextBox x:Name="TxtAxisOi" Grid.Column="3" Padding="6" Margin="0,0,10,0"/>
+                            <TextBox x:Name="TxtAddOi" Grid.Column="4" Padding="6" Margin="0,0,10,0"/>
+                            <TextBox x:Name="TxtAvOi" Grid.Column="5" Padding="6"/>
+                        </Grid>
+
+                        <StackPanel HorizontalAlignment="Left">
+                            <TextBlock Text="Distancia Pupilar (D.P.):" FontSize="11" Foreground="Gray"/>
+                            <TextBox x:Name="TxtDip" Width="150" Padding="6"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="3. Detalles Opcionales (Certificado Completo)" FontWeight="Bold" Foreground="#4318FF" FontSize="16"/>
+                        <TextBlock Text="Marca las casillas de la información clínica que deseas incluir en el documento impreso." FontSize="12" Foreground="Gray" Margin="0,5,0,15"/>
+
+                        <CheckBox x:Name="ChkMotivo" Content="Incluir Motivo de Consulta e Historia" Checked="ChkOpciones_Changed" Unchecked="ChkOpciones_Changed" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtMotivo" Height="60" AcceptsReturn="True" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,10" Padding="8"/>
+
+                        <CheckBox x:Name="ChkQueratometria" Content="Incluir Queratometría" Checked="ChkOpciones_Changed" Unchecked="ChkOpciones_Changed" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtQueratometria" Visibility="Collapsed" Margin="0,0,0,10" Padding="8"/>
+
+                        <CheckBox x:Name="ChkSaludOcular" Content="Incluir Resumen de Salud Ocular" Checked="ChkOpciones_Changed" Unchecked="ChkOpciones_Changed" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtSaludOcular" Height="60" AcceptsReturn="True" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,10" Padding="8"/>
+
+                        <CheckBox x:Name="ChkMotilidad" Content="Incluir Motilidad Ocular y Binocularidad" Checked="ChkOpciones_Changed" Unchecked="ChkOpciones_Changed" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtMotilidad" Visibility="Collapsed" Padding="8"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="4. Diagnóstico Final" FontWeight="Bold" Foreground="#4318FF" FontSize="16" Margin="0,0,0,15"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Diagnóstico Clínico:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox x:Name="TxtDiagnostico" Height="80" AcceptsReturn="True" TextWrapping="Wrap" Padding="8"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Plan y Recomendaciones:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                <TextBox x:Name="TxtRecomendacion" Height="80" AcceptsReturn="True" TextWrapping="Wrap" Padding="8"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,40">
+                    <Button Click="SaveOnly_Click" Content="Limpiar" Padding="25,12" Margin="0,0,15,0" Background="Transparent" Foreground="#8F9BBA" BorderThickness="0" FontWeight="Bold" Cursor="Hand"/>
+                    <Button Click="Preview_Click" Background="#4318FF" Foreground="White" Padding="30,12" BorderThickness="0" FontWeight="Bold" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE749;" FontFamily="Segoe MDL2 Assets" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="GENERAR CERTIFICADO" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
